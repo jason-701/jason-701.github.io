@@ -112,8 +112,7 @@ const Homepage = () => {
               </strong>{" "}
               <br />
               Responsible for system validation and test automation for
-              networking SoC platforms, with a focus on peripheral interfaces
-              as UART, SPI, and I²C.
+              networking SoC platforms.
             </div>
           </div>
         </div>

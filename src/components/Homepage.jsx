@@ -10,13 +10,8 @@ import { GoArrowDownRight } from "react-icons/go";
 import { useNavigation } from "./useNavigation";
 
 const Homepage = () => {
-  const [nameText, setNameText] = useState("");
-  const [descriptionText, setDescriptionText] = useState("");
-  const [showButtons, setShowButtons] = useState(false);
   const [showAboutTitle, setShowAboutTitle] = useState(false);
   const [showAboutContent, setShowAboutContent] = useState(false);
-  const [nameComplete, setNameComplete] = useState(false);
-  const [descComplete, setDescComplete] = useState(false);
   const [showProject, setShowProject] = useState(false);
   const { handleAboutClick } = useNavigation();
 
@@ -25,7 +20,9 @@ const Homepage = () => {
 
   const fullName = "I'm Jason.";
   const fullDescription =
-    "Fresh Graduate from Nanyang Technological University\nMajor in Computer Engineering\nAI and Embedded Systems enthusiast\nLooking for full-time tech roles in Singapore!";
+    "Systems Validation Engineer at MaxLinear\nPassionate about AI, Embedded Systems, and Hardware";
+  const descriptionLines = fullDescription.split("\n");
+  // "Fresh Graduate from Nanyang Technological University\nMajor in Computer Engineering\nAI and Embedded Systems enthusiast\nLooking for full-time tech roles in Singapore!";
 
   // const handleContactClick = (e) => {
   //   e.preventDefault();
@@ -35,76 +32,37 @@ const Homepage = () => {
   //   }
   // };
 
-  useEffect(() => {
-    // Type both name and description simultaneously
-    let nameIndex = 0;
-    let descIndex = 0;
-
-    const nameTimer = setInterval(() => {
-      if (nameIndex <= fullName.length) {
-        setNameText(fullName.slice(0, nameIndex));
-        nameIndex++;
-      } else {
-        clearInterval(nameTimer);
-        setNameComplete(true);
-      }
-    }, 50);
-
-    const descTimer = setInterval(() => {
-      if (descIndex <= fullDescription.length) {
-        setDescriptionText(fullDescription.slice(0, descIndex));
-        descIndex++;
-      } else {
-        clearInterval(descTimer);
-        setDescComplete(true);
-      }
-    }, 15);
-
-    return () => {
-      clearInterval(nameTimer);
-      clearInterval(descTimer);
-    };
-  }, []);
-
-  // Show buttons when both typing animations are complete
-  useEffect(() => {
-    if (nameComplete && descComplete) {
-      setTimeout(() => {
-        setShowButtons(true);
-      }, 100);
-    }
-  }, [nameComplete, descComplete]);
-
   // About section intersection observer
   useEffect(() => {
-    if (!aboutRef.current || !descComplete) return;
+    if (!aboutRef.current) return undefined;
     const currentAboutRef = aboutRef.current;
+    let contentTimer;
     const aboutObserver = new IntersectionObserver(
       (entries) => {
         const [entry] = entries;
         if (entry.isIntersecting) {
-          // Show title first
           setShowAboutTitle(true);
-          // Then show content after a delay
-          setTimeout(() => {
+          contentTimer = window.setTimeout(() => {
             setShowAboutContent(true);
           }, 200);
+          aboutObserver.unobserve(currentAboutRef);
         }
       },
       {
         threshold: 0.1,
         rootMargin: "0px 0px -100px 0px",
-      }
+      },
     );
     aboutObserver.observe(currentAboutRef);
     return () => {
-      if (currentAboutRef) aboutObserver.unobserve(currentAboutRef);
+      window.clearTimeout(contentTimer);
+      aboutObserver.disconnect();
     };
-  }, [descComplete]);
+  }, []);
 
   // Project section intersection observer
   useEffect(() => {
-    if (!projectRef.current || !descComplete) return;
+    if (!projectRef.current) return undefined;
 
     const currentProjectRef = projectRef.current;
 
@@ -113,20 +71,21 @@ const Homepage = () => {
         const [entry] = entries;
         if (entry.isIntersecting) {
           setShowProject(true);
+          projectObserver.unobserve(currentProjectRef);
         }
       },
       {
         threshold: 0.125,
         rootMargin: "100px 0px 0px 0px",
-      }
+      },
     );
 
     projectObserver.observe(currentProjectRef);
 
     return () => {
-      if (currentProjectRef) projectObserver.unobserve(currentProjectRef);
+      projectObserver.disconnect();
     };
-  }, [descComplete]);
+  }, []);
 
   // Scroll to the top when page refreshes
   useEffect(() => {
@@ -137,8 +96,39 @@ const Homepage = () => {
     {
       content: (
         <div className="horizontalscroll-container">
+          <div className="horizontalscroll-img maxlinear-img">
+            <img
+              src="./images/maxlinear.png"
+              alt="MaxLinear"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div className="horizontalscroll-title">Current Role</div>
+          <div className="horizontalscroll-text">
+            <div>
+              <strong>
+                Systems Validation Engineer at MaxLinear Singapore
+              </strong>{" "}
+              <br />
+              Responsible for system validation and test automation for
+              networking SoC platforms, with a focus on peripheral interfaces
+              as UART, SPI, and I²C.
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      content: (
+        <div className="horizontalscroll-container">
           <div className="horizontalscroll-img">
-            <img src="./images/grad.jpg" alt="grad" />
+            <img
+              src="./images/grad.jpg"
+              alt="NTU graduation"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <div className="horizontalscroll-title">Education</div>
           <div className="horizontalscroll-text">
@@ -148,7 +138,6 @@ const Homepage = () => {
               <strong>Bachelor of Engineering (Computer Engineering)</strong>,
               earning <strong>Honours (Distinction)</strong>.
             </div>
-            <div style={{ height: "2vh" }}></div>
             <div>
               Before that, I completed the <strong>IB Diploma</strong> in{" "}
               <strong>ACS</strong>, where I scored <strong>43/45</strong>.
@@ -161,29 +150,19 @@ const Homepage = () => {
       content: (
         <div className="horizontalscroll-container">
           <div className="horizontalscroll-img">
-            <img src="./images/embedded-and-ai.png" alt="Embedded and AI" />
+            <img
+              src="./images/embedded-and-ai.png"
+              alt="Embedded systems and AI"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <div className="horizontalscroll-title">Expertise</div>
           <div className="horizontalscroll-text">
-            I work with <strong>AI</strong>, especially{" "}
-            <strong>neural networks, LLMs, and model fine-tuning</strong>. I
-            also have experience in <strong>embedded systems</strong>, building
-            things that connect hardware and software in practical ways.
-          </div>
-        </div>
-      ),
-    },
-    {
-      content: (
-        <div className="horizontalscroll-container">
-          <div className="horizontalscroll-img">
-            <img src="./images/chiayi.jpg" alt="chiayi" />
-          </div>
-          <div className="horizontalscroll-title">Background</div>
-          <div className="horizontalscroll-text">
-            I'm from <strong>Chiayi, Taiwan</strong> — a smaller city you might
-            not have heard of, but if you know Alishan and its stunning
-            sunrises, that's right next door!
+            My expertise is in <strong>hardware validation</strong> and{" "}
+            <strong>embedded systems</strong>, including testing device
+            interfaces and building automation for reliable hardware. I also
+            explore <strong>AI</strong>, including RAG and model fine-tuning.
           </div>
         </div>
       ),
@@ -193,21 +172,42 @@ const Homepage = () => {
         <div className="horizontalscroll-container">
           <div className="horizontalscroll-img">
             <img
-              src="./images/badminton.jpg"
-              className="img-fill"
-              alt="badminton"
+              src="./images/chiayi.jpg"
+              alt="Chiayi, Taiwan"
+              loading="lazy"
+              decoding="async"
             />
           </div>
-          <div className="horizontalscroll-title">Badminton</div>
+          <div className="horizontalscroll-title">Background</div>
           <div className="horizontalscroll-text">
-            <div>
-              When I'm not doing tech stuff, I'm chasing shuttles on court. And
-              when I'm not, I'm probably watching someone else do it better.
-            </div>
+            I was born in <strong>Chiayi, Taiwan</strong>, and grew up in
+            Indonesia, where I went to school from primary through high school.
           </div>
         </div>
       ),
     },
+    // {
+    //   content: (
+    //     <div className="horizontalscroll-container">
+    //       <div className="horizontalscroll-img">
+    //         <img
+    //           src="./images/badminton.jpg"
+    //           className="img-fill"
+    //           alt="badminton"
+    //           loading="lazy"
+    //           decoding="async"
+    //         />
+    //       </div>
+    //       <div className="horizontalscroll-title">Badminton</div>
+    //       <div className="horizontalscroll-text">
+    //         <div>
+    //           When I'm not doing tech stuff, I'm chasing shuttles on court. And
+    //           when I'm not, I'm probably watching someone else do it better.
+    //         </div>
+    //       </div>
+    //     </div>
+    //   ),
+    // },
     {
       images: [
         "./images/gaia.JPG",
@@ -238,32 +238,19 @@ const Homepage = () => {
         animationData={codingAnimation}
         loop={true}
         className="animation"
+        aria-hidden="true"
       />
-      <div className="home-name">
-        {nameText}
-        {nameText !== fullName && <span className="cursor">|</span>}
-      </div>
-      <div className="home-description">
-        {descriptionText.split("\n").map((line, index) => (
+      <h1 className="home-name">{fullName}</h1>
+      <p className="home-description">
+        {descriptionLines.map((line, index) => (
           <span key={index} className={`desc-line-${index}`}>
             {line}
-            {index < descriptionText.split("\n").length - 1 && <br />}
+            {index < descriptionLines.length - 1 && <br />}
           </span>
         ))}
-        {descriptionText !== fullDescription && (
-          <span className="cursor">|</span>
-        )}
-      </div>
-      <div
-        className={`home-buttons-wrapper ${
-          showButtons ? "button-fade-in" : "button-fade-hidden"
-        }`}
-      >
-        <div
-          className={`home-buttons ${
-            showButtons ? "button-fade-in" : "button-fade-hidden"
-          }`}
-        >
+      </p>
+      <div className="home-buttons-wrapper">
+        <div className="home-buttons">
           <MdDownload size={20} style={{ color: "white" }} />
           <a
             href="./resume/RESUME_Jason Chang Chieh Hsiang (NTU).pdf"

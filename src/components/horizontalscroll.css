@@ -1,4 +1,8 @@
-/* Wrapper for the entire component including arrows */
+.horizontal-scroll-section {
+  width: 100%;
+}
+
+/* Wrapper for the scroll area and its navigation arrows */
 .horizontal-scroll-wrapper {
   position: relative;
   width: 100%;
@@ -9,7 +13,9 @@
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 5vh 0;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: clamp(1rem, 3vw, 2rem);
+  padding: 2rem 0;
   /* Hide scrollbar for cleaner look */
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* Internet Explorer 10+ */
@@ -23,8 +29,8 @@
 .scroll-content {
   display: flex;
   flex-direction: row;
-  gap: 4vh;
-  padding: 0 2vw;
+  gap: 1.25rem;
+  padding: 0 clamp(1rem, 3vw, 2rem);
   /* Prevent flex items from shrinking */
   flex-wrap: nowrap;
 }
@@ -32,23 +38,39 @@
 .scroll-content::after {
   content: "";
   flex-shrink: 0;
-  width: 2vw; /* This creates the extra space at the end */
+  width: 1rem; /* This creates the extra space at the end */
   height: 1px; /* Minimal height */
 }
 
 /* Individual boxes */
 .box {
+  box-sizing: border-box;
   width: 30vw; /* Adjust based on your needs */
   flex-shrink: 0; /* Prevents boxes from shrinking */
-  border-radius: 10px;
-  padding-bottom: 20px;
-  background-color: white;
+  scroll-snap-align: start;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 0.75rem;
+  padding-bottom: 1rem;
+  background-color: #fff;
+  box-shadow: 0 0.4rem 1.25rem rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.box .horizontalscroll-container {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .box:hover {
-  transform: translateY(-3vh);
-  background-color: lightgray;
-  transition: transform 0.3s ease, background-color 0.3s ease;
+  transform: translateY(-0.25rem);
+  box-shadow: 0 0.65rem 1.5rem rgba(0, 0, 0, 0.12);
+}
+
+.box:focus-within {
+  outline: 2px solid #3c3c3c;
+  outline-offset: 3px;
 }
 
 /* Arrow button styles */
@@ -59,8 +81,8 @@
   background-color: rgba(255, 255, 255, 0.9);
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 50%;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -68,14 +90,49 @@
   z-index: 10;
   font-size: 24px;
   color: #333;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
   transition: all 0.3s ease;
+}
+
+.scroll-guide {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin: 0 auto -0.75rem;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.scroll-progress {
+  width: clamp(4rem, 10vw, 7rem);
+  height: 0.25rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dedede;
+}
+
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #555;
+  transition: width 0.2s ease;
 }
 
 .scroll-arrow:hover {
   background-color: #fff;
   transform: translateY(-50%) scale(1.1);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.scroll-arrow:focus-visible,
+.horizontal-scroll-container:focus-visible,
+.carousel-arrow:focus-visible,
+.indicator:focus-visible {
+  outline: 2px solid #222;
+  outline-offset: 3px;
 }
 
 .scroll-arrow:active {
@@ -203,8 +260,12 @@
     justify-content: center;
     width: auto;
   }
+  .horizontalscroll-container {
+    flex: 1;
+    max-width: 100%;
+  }
   .image-carousel {
-    height: 45vh;
+    height: clamp(17rem, 38vh, 24rem);
     width: auto;
   }
 }
@@ -236,6 +297,10 @@
     display: flex;
     justify-content: center;
     width: auto;
+  }
+  .horizontalscroll-container {
+    flex: 1;
+    max-width: 100%;
   }
   .image-carousel {
     height: 35vh;
@@ -273,6 +338,10 @@
     display: flex;
     justify-content: center; /* center the card inside */
     width: 85vw;
+  }
+  .horizontalscroll-container {
+    flex: 1;
+    max-width: 100%;
   }
   .image-carousel {
     height: 35vh;

@@ -34,6 +34,8 @@ const Contact = () => {
             className="icon"
             href="https://github.com/jason-701/"
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
           >
             <FaGithub size={30} />
           </a>
@@ -41,6 +43,8 @@ const Contact = () => {
             className="icon"
             href="https://www.instagram.com/jason.chang1/"
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram profile"
           >
             <FaInstagram size={30} />
           </a>
@@ -48,6 +52,8 @@ const Contact = () => {
             className="icon"
             href="https://www.linkedin.com/in/chieh-hsiang-chang"
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
           >
             <FaLinkedin size={30} />
           </a>

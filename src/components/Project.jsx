@@ -3,14 +3,45 @@ import "./project.css";
 
 const Project = () => {
   return (
-    <div className="project-main-container" id="project">
+    <div className="project-main-container">
       <div className="line-container">
         <div className="project-line"></div>
         <span className="project">WORK</span>
         <div className="project-line"></div>
       </div>
       <div className="project-main-content">
-        <div className="content-container white">
+        <div className="content-container">
+          <div className="content-text">
+            <div className="title">Systems Validation Engineer</div>
+            <div className="company">MaxLinear Singapore</div>
+            <div className="date">Current</div>
+            <div className="description">
+              <div>
+                Perform pre-silicon and post-silicon validation of SoC
+                platforms, and develop test automation for system-level
+                verification.
+              </div>
+              <div>
+                Work with peripheral interfaces including UART, SPI, and I²C.
+              </div>
+            </div>
+            <div className="skills-container">
+              <div className="skills">System Validation</div>
+              <div className="skills">Test Automation</div>
+              <div className="skills">UART</div>
+              <div className="skills">SPI</div>
+              <div className="skills">I²C</div>
+            </div>
+          </div>
+          <img
+            className="content-img company-logo"
+            src="./images/maxlinear.png"
+            alt="MaxLinear"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div className="content-container">
           <div className="content-text">
             <div className="title">LLM Research Assistant</div>
             <div className="company">
@@ -39,14 +70,11 @@ const Project = () => {
             className="content-img"
             src="./images/chatbot.jpg"
             alt="chatbot"
+            loading="lazy"
+            decoding="async"
           />
         </div>
-        <div className="content-container black">
-          <img
-            className="content-img"
-            src="./images/continental2.jpg"
-            alt="Continental"
-          />
+        <div className="content-container">
           <div className="content-text">
             <div className="title">Embedded Software Developer (Intern)</div>
             <div className="company">Continental Automotives, Singapore</div>
@@ -71,6 +99,13 @@ const Project = () => {
               <div className="skills">Linux</div>
             </div>
           </div>
+          <img
+            className="content-img"
+            src="./images/continental2.jpg"
+            alt="Continental"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </div>
       <div className="line-container">
@@ -79,28 +114,7 @@ const Project = () => {
         <div className="project-line"></div>
       </div>
       <div className="project-main-content">
-        <div className="content-container white">
-          <div className="content-text">
-            <div className="title">This very website!!</div>
-            <div className="description">
-              <div>
-                My personal website to showcase the things that I've done in
-                school, as well as my experiences in a professional setting.
-              </div>
-            </div>
-            <div className="skills-container">
-              <div className="skills">React</div>
-              <div className="skills">HTML</div>
-              <div className="skills">CSS</div>
-            </div>
-          </div>
-          <img
-            className="content-img"
-            src="./images/website.png"
-            alt="my website"
-          />
-        </div>
-        <div className="content-container white">
+        <div className="content-container">
           <div className="content-text">
             <div className="title">
               FYP - Error Correction Using Autoencoders
@@ -126,9 +140,15 @@ const Project = () => {
               <div className="skills">Neural Networks</div>
             </div>
           </div>
-          <img className="content-img" src="./images/fyp.png" alt="FYP" />
+          <img
+            className="content-img"
+            src="./images/fyp.png"
+            alt="FYP"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
-        <div className="content-container white">
+        <div className="content-container">
           <div className="content-text">
             <div className="title">
               Multidisciplinary Design Project - Autonomous Robot Car
@@ -154,7 +174,13 @@ const Project = () => {
               <div className="skills">C</div>
             </div>
           </div>
-          <img className="content-img" src="./images/mdp.jpg" alt="MDP" />
+          <img
+            className="content-img"
+            src="./images/mdp.jpg"
+            alt="MDP"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </div>
     </div>

@@ -83,18 +83,22 @@ export const useNavigation = () => {
       const isNearBottom =
         window.innerHeight + window.scrollY >= document.body.offsetHeight - 100;
 
+      let nextSection = "home";
       if (isNearBottom || scrollPosition >= contactTop) {
-        setActiveSection("contact");
+        nextSection = "contact";
       } else if (scrollPosition >= projectTop) {
-        setActiveSection("project");
+        nextSection = "project";
       } else if (scrollPosition >= aboutTop) {
-        setActiveSection("about");
+        nextSection = "about";
       } else if (scrollPosition >= homepageTop) {
-        setActiveSection("home");
+        nextSection = "home";
       }
+      setActiveSection((currentSection) =>
+        currentSection === nextSection ? currentSection : nextSection,
+      );
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
     return () => {

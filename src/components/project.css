@@ -1,271 +1,211 @@
 .project-main-container {
-  /* background-color: rgb(176, 176, 176); */
-  /* background: #707070;
-  background: linear-gradient(
-    180deg,
-    rgba(112, 112, 112, 1) 0%,
-    rgba(211, 211, 211, 1) 100%
-  ); */
-  padding-top: 5vh;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem) 5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100vw;
-  justify-content: flex-start;
 }
 
 .line-container {
-  margin-top: 60px;
-  margin-bottom: 25px;
+  width: min(100%, 68rem);
+  margin: 3.5rem auto 1.5rem;
   display: flex;
   align-items: center;
-  width: 95%;
   justify-content: center;
 }
 
 .project {
-  font-size: 1.25rem;
-  letter-spacing: 2px;
+  margin: 0 1.25rem;
+  color: #333;
+  font-size: 1.125rem;
   font-weight: 700;
-  color: white;
-  margin: 0 2vw; /* Equal margins on both sides */
-  white-space: nowrap; /* Prevents text wrapping */
+  letter-spacing: 0.14em;
+  white-space: nowrap;
 }
 
 .project-line {
   flex: 1;
-  height: 2px;
-  background-color: white;
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.project-background .project {
+  color: #fff;
+}
+
+.project-background .project-line {
+  background-color: rgba(255, 255, 255, 0.7);
 }
 
 .project-main-content {
+  width: min(100%, 68rem);
   display: flex;
   flex-direction: column;
-  gap: 50px;
+  gap: 1.5rem;
 }
 
 .content-container {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(17rem, 0.9fr);
   width: 100%;
-  margin-bottom: 20px;
-  border-radius: 20px;
   overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 1.25rem;
+  background: #fff;
+  color: #292929;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
 }
 
 .content-text {
-  flex: 0.6;
-  display: flex;
-  flex-direction: column;
-  padding: 3vh 2vw;
-  max-width: 450px;
-  overflow: hidden;
   min-width: 0;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
 }
 
 .title {
-  font-size: 1.25rem;
-  font-weight: 800;
-  margin-bottom: 5px;
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.25;
+  font-weight: 750;
 }
 
-.company,
+.company {
+  color: #555;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
 .date {
-  font-style: italic;
-}
-
-.content-img {
-  flex: 0.4;
-  /* max-height: 375px; */
-  /* min-height: 330px; */
-  /* max-width: 500px; */
-  width: 40vw;
-  height: auto;
-  object-fit: contain;
+  margin-top: 0.25rem;
+  color: #777;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
 .description {
-  margin-top: 10px;
-  flex: 0.9;
-  justify-content: center;
+  margin-top: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.85rem;
   text-align: left;
-  /* overflow-wrap: break-word; */
-  /* hyphens: auto; */
 }
+
 .description div {
-  line-height: 30px;
-  /* overflow-wrap: break-word; */
+  color: #454545;
+  font-size: 0.975rem;
+  line-height: 1.65;
 }
 
 .skills-container {
-  flex: 0.1;
   display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
-  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
 }
 
 .skills {
-  padding: 5px;
-  background-color: rgb(90, 90, 90);
-  color: white;
-  border-radius: 13px;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid #d6dbe2;
+  background-color: #e8edf3;
+  color: #394655;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
-.white {
-  background-color: white;
-  /* border: 5px solid white; */
+.content-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 20rem;
+  object-fit: cover;
 }
 
-.black {
-  background-color: black;
-  /* border: 5px solid black; */
-  color: white;
+.content-img.company-logo {
+  box-sizing: border-box;
+  padding: 3rem;
+  object-fit: contain;
+  background-color: #fff;
 }
 
-/* Phone screens - 767px and below */
 @media (max-width: 767px) {
   .project-main-container {
-    padding-top: 3vh;
-    width: 100%;
+    padding: 1rem 1rem 3.5rem;
   }
 
   .line-container {
-    margin-top: 50px;
-    margin-bottom: 20px;
-    padding: 0 20px;
-    width: 90%;
+    margin: 2.75rem auto 1.25rem;
   }
 
   .project {
-    font-size: 1.1rem;
-    letter-spacing: 1px;
-    margin: 0 15px;
+    margin: 0 0.9rem;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
   }
 
   .project-main-content {
-    gap: 30px;
-    padding: 0 20px;
+    gap: 1.25rem;
   }
 
   .content-container {
+    display: flex;
     flex-direction: column;
-    width: 90%;
-    margin-bottom: 15px;
-    border-radius: 15px;
-    align-self: center;
-  }
-
-  .content-text {
-    flex: 1;
-    width: 100%;
-    padding: 20px;
-    order: 2; /* Text comes after image */
+    border-radius: 1rem;
   }
 
   .content-img {
-    flex: none;
+    order: 1;
     width: 100%;
-    height: 200px;
-    min-height: auto;
-    max-height: 200px;
-    max-width: 100%;
-    order: 1; /* Image comes first */
+    height: 12.5rem;
+    min-height: 0;
+    max-height: 12.5rem;
     object-fit: cover;
   }
 
-  .title {
-    font-size: 1.1rem;
-    margin-bottom: 8px;
-  }
-
-  .company,
-  .date {
-    font-size: 0.9rem;
-    margin-bottom: 3px;
-  }
-
-  .description {
-    margin-top: 15px;
-    gap: 8px;
-    text-align: left; /* Better for mobile reading */
-  }
-
-  .description div {
-    line-height: 24px;
-    font-size: 0.9rem;
-  }
-
-  .skills-container {
-    margin-top: 15px;
-    align-items: center;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .skills {
-    padding: 8px 12px;
-    font-size: 0.8rem;
-    border-radius: 10px;
-  }
-}
-
-/* Extra small phones - 480px and below */
-@media (max-width: 480px) {
-  .project-main-container {
-    padding-top: 2vh;
-  }
-
-  .line-container {
-    margin-bottom: 15px;
-    padding: 0 15px;
-  }
-
-  .project {
-    font-size: 1rem;
-    letter-spacing: 0.5px;
-    margin: 0 10px;
-  }
-
-  .project-main-content {
-    gap: 50px;
-    padding: 0 15px;
-  }
-
-  .content-container {
-    border-radius: 12px;
-    margin-bottom: 10px;
+  .content-img.company-logo {
+    padding: 2rem;
+    object-fit: contain;
   }
 
   .content-text {
-    padding: 15px;
+    order: 2;
+    padding: 1.25rem;
   }
 
-  .content-img {
-    height: 180px;
-    max-height: 180px;
-  }
-
-  .title {
-    font-size: 1rem;
-  }
-
-  .company,
-  .date {
-    font-size: 0.85rem;
+  .description {
+    margin-top: 1rem;
+    gap: 0.65rem;
   }
 
   .description div {
-    line-height: 22px;
-    font-size: 0.85rem;
+    font-size: 0.925rem;
+  }
+
+  .skills-container {
+    gap: 0.45rem;
+    padding-top: 1.25rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .content-img {
+    height: 11rem;
+    max-height: 11rem;
+  }
+
+  .content-text {
+    padding: 1rem;
   }
 
   .skills {
-    padding: 6px 10px;
+    padding: 0.35rem 0.6rem;
     font-size: 0.75rem;
   }
 }

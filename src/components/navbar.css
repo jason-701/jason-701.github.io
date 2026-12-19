@@ -2,22 +2,22 @@
   font-family: Inter, sans-serif;
   position: fixed;
   left: 0;
-  padding: 10px 0;
+  padding: 14px 0;
   z-index: 1000;
   width: 100%;
   display: flex;
   justify-content: center;
 }
-
 .navbar ul {
   list-style: none;
   margin: 0;
   padding: 6px 30px;
   display: flex;
-  gap: 20px;
+  gap: 14px;
   background: #3c3c3c;
   border-radius: 50px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.22);
   position: relative;
 }
 
@@ -52,15 +52,20 @@
   transform: translateY(-1px);
 }
 
+.navbar a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
 /* Phone */
 @media (max-width: 767px) {
   .navbar {
-    padding: 10px 0;
+    padding: 12px 0;
   }
 
   .navbar ul {
     padding: 8px 15px;
-    gap: 20px;
+    gap: 12px;
   }
 
   .navbar a {
@@ -69,7 +74,8 @@
   }
 
   .navbar a.active {
-    box-shadow: 0 4px 15px rgba(60, 60, 60, 0.3);
+    box-shadow: 0 2px 8px rgba(60, 60, 60, 0.2);
     transform: translateY(-1px);
   }
 }
+

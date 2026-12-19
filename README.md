@@ -1,6 +1,4 @@
-# Jason Chang's personal website
-
-A React portfolio site with an animated introduction, About Me carousel, work and project highlights, and contact links. It is built with Create React App and deployed to GitHub Pages.
+Hi.
 
 ## Run locally
 
@@ -9,16 +7,12 @@ npm install
 npm start
 ```
 
-The development server is available at `http://localhost:3000`.
-
 ## Build and deploy
 
 ```bash
 npm run build
 npm run deploy
 ```
-
-The deploy script builds the site and publishes the `build` directory with `gh-pages`.
 
 ## Project layout
 
